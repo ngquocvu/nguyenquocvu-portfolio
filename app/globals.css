@@ -1,26 +1,29 @@
 @import "tailwindcss";
 
+/* NES Neon Color Palette */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --crt-bg: #0b090a;
+  --crt-primary: #39ff14;
+  --crt-accent-1: #ff007f;
+  --crt-accent-2: #00ffff;
+  --crt-border: #39ff14;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Scanline Overlay */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--crt-bg);
+  color: var(--crt-primary);
+}
+
+/* Additional retro UI customizations */
+body {
+  background-size: 100% 4px;
+  background-position: 0 0;
+}
+
+/* Custom fonts for retro feel */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+:root {
+  --font-sans: 'Press Start 2P', 'VT323', sans-serif;
+  --font-mono: 'VT323', monospace;
 }
